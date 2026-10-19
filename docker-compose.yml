@@ -56,7 +56,7 @@ x-api-common: &api-common
 
 services:
   loadbalancer:
-    image: nginx:1.27-alpine
+    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
     mem_limit: ${SIM_NGINX_MEM_LIMIT:-128m}
     ports:
       - "${LB_PORT:-8080}:8080"
@@ -97,7 +97,7 @@ services:
       retries: 3
       start_period: 120s
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
     mem_limit: ${SIM_REDIS_MEM_LIMIT:-128m}
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     networks:
