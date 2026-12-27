@@ -32,7 +32,7 @@ if [[ "${PROBE}" == "1" ]]; then
     -e APP_ENV=dev \
     -e SIM_MAX_RQ_WORKERS=1 \
     -e MEDICALRAG_ROOT=/app \
-    -e PYTHONPATH=/app:/app/apps/api:/app/ml_core/src \
+    -e PYTHONPATH=/app/ml_core/src:/app/apps/api \
     --workdir /app/apps/api \
     --entrypoint /app/venv/bin/python3 \
     rq-worker \

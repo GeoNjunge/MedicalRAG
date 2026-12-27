@@ -30,6 +30,8 @@ class AppConfig(BaseSettings):
     REDIS_URL: Optional[str] = None
     ENCRYPTION_KEY: Optional[str] = None
     UPLOAD_RATE_LIMIT: str = "10/minute"
+    # How long an RQ job may sit queued before the SSE stream reports it as busy.
+    QUEUE_START_TIMEOUT_SECONDS: int = 120
 
     model_config = SettingsConfigDict(
           env_file='.env',

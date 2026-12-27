@@ -9,7 +9,7 @@ cd "${API_DIR}"
 
 # Workers run the dev NLP pipeline (Redis queue). Override only if explicitly set.
 export APP_ENV="${WORKER_APP_ENV:-dev}"
-export PYTHONPATH="${ROOT}:${API_DIR}:${ROOT}/ml_core/src"
+export PYTHONPATH="${ROOT}/ml_core/src:${API_DIR}"
 
 if [[ -f "${ROOT}/.env" ]]; then
   set -a

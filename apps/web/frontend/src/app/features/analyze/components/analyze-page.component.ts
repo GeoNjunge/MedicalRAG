@@ -117,8 +117,9 @@ export class AnalyzePageComponent implements OnInit, OnDestroy {
  return;
  }
 
- this.nlpStatusText.set('Failed');
- this._updateStepDetail('processing', event.status || 'Processing failed');
+  const failureText = event.status || 'Processing failed';
+  this.nlpStatusText.set(failureText);
+  this._updateStepDetail('processing', failureText);
  this.uploading.set(false);
  }
 

@@ -3,7 +3,7 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-ENV PYTHONPATH=/app/apps/api:/app/ml_core/src \
+ENV PYTHONPATH=/app/ml_core/src:/app/apps/api \
     PYTHONUNBUFFERED=1 \
     APP_ENV=production
 

@@ -27,7 +27,7 @@ Testing conventions
 - Integration tests: require models (llama_cpp, HuggingFace weights, Ollama) and are marked @pytest.mark.integration.
 
 How to add a test
-- Put new tests under ml_core/tests/ or apps/api/app/tests/.
+- Put new tests under ml_core/tests/ or apps/api/tests/.
 - If a test needs heavy models, add: @pytest.mark.integration
 - Aim to mock external services (S3, Groq) using unittest.mock or pytest fixtures.
 

@@ -51,9 +51,9 @@ jobs:
           S3_REGION_NAME: us-east-1
           OLLAMA_URL: http://localhost:11434
           REDIS_URL: redis://localhost:6379/0
-          PYTHONPATH: apps/api:ml_core/src
+          PYTHONPATH: ml_core/src:apps/api
         run: |
-          pytest apps/api/app/tests/test_upload.py -q --maxfail=1
+          pytest apps/api/tests/test_upload.py -q --maxfail=1
 
       - name: Verify Docker image builds
         run: docker build -f infra/docker/Dockerfile -t clinical-ai .

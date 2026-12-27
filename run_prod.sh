@@ -7,7 +7,7 @@ API_DIR="${ROOT}/apps/api"
 cd "${API_DIR}"
 
 export APP_ENV=production
-export PYTHONPATH="${ROOT}:${API_DIR}:${ROOT}/ml_core/src"
+export PYTHONPATH="${ROOT}/ml_core/src:${API_DIR}"
 
 if [[ -f "${ROOT}/.env" ]]; then
   set -a

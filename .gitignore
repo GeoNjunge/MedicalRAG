@@ -108,6 +108,7 @@ Thumbs.db
 *.tmp
 .vscode/
 .idea/
+.cursor/
 
 # --- Docker / local orchestration scratch ---
 template/

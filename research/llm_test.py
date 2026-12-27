@@ -1,7 +1,7 @@
 # # Test to determine if the llm is better off with the pipeline or without factually
 
 # from llama_cpp import Llama
-# from apps.api.app.core.logger_setup import time_metrics, CentralizedLogger
+# from app.core.logger_setup import time_metrics, CentralizedLogger
 
 # logger = CentralizedLogger.get_logger(__name__)
 

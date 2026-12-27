@@ -15,7 +15,9 @@ from app.core.audit_logger import (
 )
 from app.models.job import Job
 from app.services.job_events import job_event_bus
+from app.services.queue_wait_timeout import fail_queued_job_if_due, queue_wait_decision
 import json
+from datetime import datetime, timezone
 from fastapi.responses import StreamingResponse
 
 logger = CentralizedLogger.get_logger(__name__)
@@ -78,9 +80,29 @@ async def get_job_status(
     }
 
 
-async def _event_generator(job_id: str):
+def _queue_wait_elapsed(created_at: datetime) -> bool:
+    """True once the budget has elapsed, independent of whether an RQ job exists."""
+    return (
+        queue_wait_decision(
+            "queued",
+            created_at,
+            now=datetime.now(timezone.utc),
+        )
+        == "timeout"
+    )
+
+
+async def _event_generator(job_id: str, created_at: datetime):
+    queue_wait_settled = False
     async for payload in job_event_bus.subscribe(job_id):
         if payload.get("type") == "ping":
+            if not queue_wait_settled and _queue_wait_elapsed(created_at):
+                outcome = fail_queued_job_if_due(job_id, created_at)
+                if outcome == "published":
+                    # The bus delivers this failed event on the next read.
+                    continue
+                if outcome == "ignored":
+                    queue_wait_settled = True
             yield ": ping\n\n"
             continue
 
@@ -111,7 +133,7 @@ async def stream_job_events(
         "X-Accel-Buffering": "no",
     }
     return StreamingResponse(
-        _event_generator(job_id),
+        _event_generator(job_id, job.created_at),
         media_type="text/event-stream",
         headers=headers,
     )
