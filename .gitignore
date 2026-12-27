@@ -122,6 +122,7 @@ research/data/synthetic/discharge_sum.md
 research/data/synthetic/lab_report.md
 research/data/synthetic/lab_report2.md
 research/data/synthetic/samplePmedReport.pdf
+docs/REMEDIATION.md
 
 # --- Misc local-only scripts ---
 os_checker.py
